@@ -61,6 +61,34 @@ npm run collect --workspace=server            # all active sources
 npm run collect --workspace=server -- --source greenhouse:razorpay
 ```
 
+## Configuration
+
+I keep every setting in `.env.example` at the repo root (and the same server
+list in `server/.env.example`, for running the API from `server/`). Copy one
+to `.env` and fill in the secrets — placeholder values only here, never a
+real key.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PORT` | `4000` | Port the API listens on |
+| `NODE_ENV` | `development` | `development`, `test` or `production` |
+| `DATABASE_URL` | required | Postgres connection string |
+| `JWT_SECRET` | required | Signs the login tokens — keep it secret |
+| `JWT_ACCESS_TTL_MIN` | `15` | Access-token lifetime, in minutes |
+| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated origins allowed to call the API |
+| `COOKIE_SECURE` | `false` | Set `true` in production so auth cookies go over HTTPS only |
+| `AUTH_RATE_MAX` | `50` | Rate limit for auth endpoints |
+| `PUBLIC_BASE_URL` | `http://localhost:4000` | Public base URL of this API, used in `sitemap.xml` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | required | Bootstrap admin, created by `npm run seed:admin` in `server/` — never self-registered; the password must be at least 10 characters |
+| `ADMIN_NAME` | `Admin` | Display name for the bootstrap admin |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | port `587` | Free SMTP for email alerts; unset means alerts are queued and logged, never marked sent |
+| `SMTP_SECURE` | `false` | Set `true` only for implicit-TLS port 465; plain SMTP on 587 by default |
+| `WHATSAPP_WEBHOOK_URL` | — | Webhook that delivers WhatsApp alerts; unset means queued and logged, never marked sent |
+| `DISABLE_SCHEDULER` | — | Set `true` to skip the collector scheduler, for local dev or one-off runs |
+| `VITE_API_BASE` | `http://localhost:4000` | (client) API base URL the web app talks to |
+| `VITE_APP_NAME` | `Verified Jobs` | (client) Brand label shown in the UI — a working title until I pick a product name |
+
+
 ## Tests
 
 ```bash
